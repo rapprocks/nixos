@@ -129,7 +129,7 @@
 
     # Enable Wi-Fi and Syncthing for this work host
     networking.enabledWifiNetworks = [
-      "k69"
+      "EARN"
       "work"
     ];
 

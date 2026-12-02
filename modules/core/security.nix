@@ -56,7 +56,6 @@
       services.gnome.gcr-ssh-agent.enable = false;
 
       programs.zsh.interactiveShellInit = ''
-        export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
         export GPG_TTY=$(tty)
       '';
 

@@ -83,6 +83,15 @@
             "${config.services.fprintd.package}/libexec/fprintd --no-timeout"
           ];
         };
+
+        # After long (overnight) s2idle suspends, systemd's 3-minute watchdog has
+        # killed logind/journald at the instant of resume (seen 2026-11-08, 11-27,
+        # 12-01, 12-02). logind then never sends PrepareForSleep(false), so
+        # hyprlock does not start fingerprint verification, and niri/NetworkManager
+        # lose track of the session. Experiment: disable the watchdog on both and
+        # see whether the post-resume failures go away.
+        systemd.services.systemd-logind.serviceConfig.WatchdogSec = lib.mkForce "0";
+        systemd.services.systemd-journald.serviceConfig.WatchdogSec = lib.mkForce "0";
       })
     ];
   };

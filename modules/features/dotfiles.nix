@@ -234,6 +234,7 @@
             ".pi/agent/themes" = "pi/agent/themes";
             ".pi/agent/agents" = "pi/agent/agents";
             ".claude/settings.json" = "claude/settings.json";
+            ".claude/statusline.sh" = "claude/statusline.sh";
             ".claude/themes" = "claude/themes";
 
           };

@@ -31,12 +31,11 @@
             };
           }
         );
-        default = {
-          k69 = {
-            ssid = "k69";
-            secretName = "wifi_k69";
-          };
-        };
+        # No default here on purpose: a default is replaced, not merged, as soon as
+        # any other module defines an entry (e.g. profiles/work.nix adds "work"),
+        # which silently dropped the old default network on hosts using that profile.
+        # Shared entries are defined in `config` below instead, so they always merge.
+        default = { };
         description = "Catalog of known Wi-Fi networks with their SSID and SOPS secret names.";
       };
 
@@ -46,7 +45,17 @@
         description = "List of Wi-Fi network names (keys from wifiNetworks) to enable on this host.";
       };
 
-      config = lib.mkIf (config.networking.enabledWifiNetworks != []) (
+      config = lib.mkMerge [
+      # Home network (shared catalog entry; enable per host via enabledWifiNetworks).
+      # The PSK lives in secrets/secrets.yaml under `wifi_earn`.
+      {
+        networking.wifiNetworks.EARN = {
+          ssid = "EARN";
+          secretName = "wifi_earn";
+        };
+      }
+
+      (lib.mkIf (config.networking.enabledWifiNetworks != []) (
         let
           enabledNetworks = lib.filterAttrs (name: _: lib.elem name config.networking.enabledWifiNetworks) config.networking.wifiNetworks;
           networksWithSecrets = lib.filterAttrs (_: n: n.secretName != null) enabledNetworks;
@@ -111,6 +120,7 @@
             ) enabledNetworks;
           };
         }
-      );
+      ))
+      ];
     };
 }

@@ -27,7 +27,7 @@
     hardware.laptop.enable = true;
 
     # Enable Wi-Fi and Syncthing for this personal host
-    networking.enabledWifiNetworks = [ "k69" ];
+    networking.enabledWifiNetworks = [ "EARN" ];
     services.syncthingSync = {
       enable = true;
       folders = {
