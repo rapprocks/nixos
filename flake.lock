@@ -256,11 +256,11 @@
         "nixpkgs": "nixpkgs_5"
       },
       "locked": {
-        "lastModified": 1795681847,
-        "narHash": "sha256-J3TLHVIz16Yy9/tciAGIS8QPgdFHSO6IpCSWk/pDFv4=",
+        "lastModified": 1795849906,
+        "narHash": "sha256-3zo6Iz0AF2sc9y8PYB/Ycgrab10spZJ/eJ2d+8wmby8=",
         "owner": "tangency-labs",
         "repo": "solidcraft",
-        "rev": "0bc66c4b67eb7c8a5863699193c28005c58c36f5",
+        "rev": "60d64d3e02480f154fe5059413462a44581848ae",
         "type": "github"
       },
       "original": {

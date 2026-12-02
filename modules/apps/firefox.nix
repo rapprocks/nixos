@@ -56,6 +56,15 @@ let
     };
   };
 
+  personalExtensions = {
+    # Obsidian Web Clipper
+    "clipper@obsidian.md" = {
+      install_url = "https://addons.mozilla.org/firefox/downloads/latest/clipper@obsidian.md/latest.xpi";
+      installation_mode = "force_installed";
+      private_browsing = true;
+    };
+  };
+
   searchEngines = {
     Add = [
       {
@@ -84,7 +93,7 @@ let
 in
 {
   flake.nixosModules.firefox =
-    { config, ... }:
+    { config, lib, ... }:
     let
       isWork = config.preferences.host.isWork;
 
@@ -142,6 +151,7 @@ in
           ExtensionSettings =
             baseExtensions
             // passwordManagerExtension
+            // lib.optionalAttrs (!isWork) personalExtensions
             // {
               "*".installation_mode = "blocked"; # blocks all addons except the ones specified here
 
