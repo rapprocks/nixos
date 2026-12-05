@@ -69,6 +69,17 @@
         # Keep the sensor powered. Runs after 60-autosuspend.rules, so it wins.
         services.udev.extraRules = ''
           ACTION=="add|change", SUBSYSTEM=="usb", ATTR{idVendor}=="27c6", ATTR{idProduct}=="609c", ATTR{power/control}="on"
+
+          # With the lid closed (in a bag) the touchpad (PIXA3854, GPIO 8) and
+          # touchscreen (CSW1322, GPIO 12) report constant contact and wake s2idle
+          # via IRQ 7 (pinctrl_amd) every ~30s (seen 2026-12-04: 39 wakes). Each
+          # wake starts a hyprlock fingerprint verify that logind then interrupts by
+          # re-suspending, after which the next verify fails with "transfer timed
+          # out". Lid-open (ACPI, IRQ 9) and keyboard wakes are unaffected.
+          # Tested live 2026-12-04: wakeup=disabled gave one clean 25 min suspend.
+          # "bind" is included because power/wakeup only exists once i2c_hid_acpi probes.
+          ACTION=="add|bind", SUBSYSTEM=="i2c", KERNEL=="i2c-PIXA3854:00", ATTR{power/wakeup}="disabled"
+          ACTION=="add|bind", SUBSYSTEM=="i2c", KERNEL=="i2c-CSW1322:00", ATTR{power/wakeup}="disabled"
         '';
 
         # fprintd is normally D-Bus activated by hyprlock, which hypridle starts
