@@ -8,10 +8,8 @@
       ];
 
       environment.systemPackages = with pkgs; [
-        blender
         orca-slicer
         gimp
-        freecad
         inputs.solidcraft.packages.${pkgs.stdenv.hostPlatform.system}.solidcraft
       ];
 

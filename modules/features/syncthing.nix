@@ -98,6 +98,10 @@
                 id = "6KETVV7-J3HRFXX-UZ3UE5X-4ORVPJZ-OY4TY4U-QIDWD5R-QUNN4ZX-EFNYSQG";
                 #addresses = [ "tcp://10.100.0.4:22000" ];
               };
+              "ai-lab" = {
+                id = "QEIKY7V-56LO6FB-4XCQER3-2OXUO7P-ZFWCAYS-FYSRBWQ-CAYJJ6S-EXSN7Q4";
+                addresses = [ "tcp://10.100.0.76:22000" ];
+              };
             };
 
             # Folders to sync - generated from cfg.folders option

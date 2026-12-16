@@ -14,6 +14,7 @@
         eza
         fzf
         fd
+        dig
         tmux
         bat
         tldr
