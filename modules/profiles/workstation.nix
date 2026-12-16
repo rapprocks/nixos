@@ -59,6 +59,7 @@
           ];
         })
         obsidian
+        yaak
         kdePackages.krdc
         bluetui # DECIDE WHICH ONE I WANT TO USE
         cameractrls-gtk4

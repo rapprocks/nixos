@@ -30,6 +30,7 @@
     environment.systemPackages = with pkgs; [
       xwayland-satellite
       alacritty
+      ghostty
       fuzzel
       rofi-unwrapped
       nwg-look

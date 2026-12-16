@@ -207,6 +207,8 @@
             ".config/niri/config.kdl" = "niri/2027.kdl";
             ".config/kanshi/config" = "kanshi/config";
             ".config/alacritty/alacritty.toml" = "alacritty/alacritty.toml";
+            ".config/ghostty/config.ghostty" = "ghostty/config.ghostty";
+            ".config/ghostty/themes" = "ghostty/themes";
             ".config/fuzzel/fuzzel.ini" = "fuzzel/fuzzel.ini";
             ".config/rofi/config.rasi" = "rofi/rose-pine.rasi";
             ".config/swayosd/config.toml" = "swayosd/config.toml";
@@ -236,6 +238,10 @@
             ".claude/settings.json" = "claude/settings.json";
             ".claude/statusline.sh" = "claude/statusline.sh";
             ".claude/themes" = "claude/themes";
+            # Shared global agent instructions (one file, all harnesses).
+            ".claude/CLAUDE.md" = "ai/AGENTS.md";
+            ".config/opencode/AGENTS.md" = "ai/AGENTS.md";
+            ".pi/agent/AGENTS.md" = "ai/AGENTS.md";
 
           };
           themedMappings = {
